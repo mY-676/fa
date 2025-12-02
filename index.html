@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>法语学习助手 - 纯净听写版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cbc;
+            --accent-color: #ff7e5f;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --highlight-color: #fff3cd;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            color: var(--dark-color);
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 20px);
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .header-btn {
+            position: absolute;
+            top: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .mobile-help {
+            right: 15px;
+        }
+
+        .settings-btn {
+            right: 55px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .controls {
+            padding: 15px;
+            background-color: var(--light-color);
+            border-bottom: 1px solid #e9ecef;
+            flex-shrink: 0;
+            overflow-y: auto;
+        }
+        
+        .input-group {
+            margin-bottom: 10px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+        
+        input, select, button, textarea {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        
+        input, textarea {
+            background-color: white;
+            border: 1px solid #ced4da;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.25);
+        }
+        
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        
+        button:active {
+            background-color: var(--secondary-color);
+            transform: translateY(0);
+        }
+        
+        button.accent {
+            background-color: var(--accent-color);
+        }
+        
+        button.accent:active {
+            background-color: #ff9a8b;
+        }
+        
+        button.danger {
+            background-color: var(--danger-color);
+        }
+        
+        button.danger:active {
+            background-color: #e4606d;
+        }
+        
+        button.success {
+            background-color: var(--success-color);
+        }
+        
+        button.success:active {
+            background-color: #34ce57;
+        }
+        
+        button.warning {
+            background-color: var(--warning-color);
+            color: var(--dark-color);
+        }
+        
+        button.warning:active {
+            background-color: #e0a800;
+        }
+        
+        button.info {
+            background-color: var(--info-color);
+        }
+        
+        button.info:active {
+            background-color: #138496;
+        }
+        
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .speed-control label {
+            font-weight: bold;
+            color: var(--primary-color);
+            min-width: 80px;
+            font-size: 0.9rem;
+        }
+        
+        .speed-control input {
+            flex: 1;
+        }
+        
+        .speed-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .highlight-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .highlight-control label {
+            font-weight: bold;
+            color: var(--primary-color);
+            min-width: 80px;
+            font-size: 0.9rem;
+        }
+        
+        .highlight-control input {
+            flex: 1;
+            height: 40px;
+            padding: 0;
+            border: none;
+        }
+        
+        .controls-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .controls-row button {
+            flex: 1;
+        }
+        
+        .words-list-container {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: var(--light-color);
+            border-bottom: 1px solid #e9ecef;
+            flex-shrink: 0;
+        }
+        
+        .list-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .list-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .list-actions button {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+        
+        .words-list {
+            padding: 15px;
+            overflow-y: auto;
+            flex: 1;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .word-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .word-item.highlight {
+            background-color: var(--highlight-color);
+            border-left-color: var(--accent-color);
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .word-item.selected {
+            background-color: #e8f4fd;
+            border-left-color: var(--info-color);
+        }
+        
+        .word-content {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .word-checkbox {
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .word-checkbox input {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .word-number {
+            font-weight: bold;
+            margin-right: 15px;
+            min-width: 30px;
+            color: var(--primary-color);
+        }
+        
+        .word-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .word-meaning {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .word-category {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .word-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .word-actions button {
+            padding: 10px 12px;
+            font-size: 0.9rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+        
+        .empty-state p {
+            margin-top: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: var(--light-color);
+            color: #6c757d;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+        }
+        
+        .modal-body {
+            margin-bottom: 20px;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+        
+        .current-playing {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 15px 0;
+            padding: 10px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .current-playing.hidden {
+            display: none;
+        }
+        
+        .help-modal-content {
+            max-width: 90%;
+        }
+        
+        .help-step {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .help-step:last-child {
+            border-bottom: none;
+        }
+        
+        .help-step h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .help-step p {
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+        
+        .categories-tabs {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 15px;
+            background-color: var(--light-color);
+            border-bottom: 1px solid #e9ecef;
+            flex-shrink: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .category-tab {
+            padding: 10px 15px;
+            white-space: nowrap;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .category-tab.active {
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .category-tab .count {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+        
+        .icon-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .icon-button i {
+            font-size: 0.9rem;
+        }
+        
+        .voice-status {
+            padding: 10px 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .voice-status.success {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: var(--success-color);
+        }
+        
+        .voice-status.warning {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: var(--warning-color);
+        }
+        
+        .voice-status.danger {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: var(--danger-color);
+        }
+        
+        .voice-status.azure {
+            background-color: rgba(23, 162, 184, 0.2);
+            color: var(--info-color);
+        }
+        
+        .tts-options {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid var(--warning-color);
+        }
+        
+        .tts-options h4 {
+            color: var(--warning-color);
+            margin-bottom: 10px;
+        }
+        
+        .tts-options p {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .tts-options .controls-row {
+            margin-top: 10px;
+        }
+
+        .azure-indicator {
+            font-size: 0.75rem;
+            background: #0078d4;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+        
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            .word-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .word-actions {
+                width: 100%;
+                margin-top: 10px;
+                justify-content: flex-end;
+            }
+            
+            .word-actions button {
+                flex: 1;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+            
+            .list-actions {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .controls {
+                max-height: 50vh;
+            }
+            
+            select {
+                font-size: 16px; /* 防止iOS缩放 */
+            }
+        }
+        
+        /* 桌面端优化 */
+        @media (min-width: 769px) {
+            body {
+                padding: 20px;
+            }
+            
+            .container {
+                max-width: 900px;
+                height: calc(100vh - 40px);
+            }
+            
+            .controls {
+                padding: 20px;
+            }
+            
+            .words-list {
+                padding: 20px;
+            }
+            
+            .voice-controls {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .words-list, .controls {
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .pronunciation-guide {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>法语学习助手</h1>
+            <p class="subtitle">轻松学习法语单词和句子</p>
+            <div class="header-btn settings-btn" id="settingsBtn" title="设置">
+                <i class="fas fa-cog"></i>
+            </div>
+            <div class="header-btn mobile-help" id="mobileHelpBtn" title="帮助">
+                <i class="fas fa-question"></i>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="controls">
+                <div class="input-group">
+                    <label for="wordInput">法语单词/句子</label>
+                    <input type="text" id="wordInput" placeholder="例如：abandonner">
+                </div>
+                <div class="input-group">
+                    <label for="meaningInput">中文意思</label>
+                    <input type="text" id="meaningInput" placeholder="例如：放弃；抛弃">
+                </div>
+                <div class="input-group">
+                    <label for="pronunciationInput">发音指南 (可选)</label>
+                    <input type="text" id="pronunciationInput" placeholder="例如：[abɑ̃dɔne]">
+                </div>
+                
+                <div class="tts-options">
+                    <h4><i class="fas fa-volume-up"></i> 语音合成选项</h4>
+                    <p>如果内置语音不可用，请使用 Azure TTS 获得更佳体验。</p>
+                    <div class="controls-row">
+                        <button id="testVoiceBtn" class="info icon-button">
+                            <i class="fas fa-volume-up"></i>
+                            <span>测试本地语音</span>
+                        </button>
+                        <button id="useGoogleTranslateBtn" class="success icon-button">
+                            <i class="fas fa-language"></i>
+                            <span>Google翻译</span>
+                        </button>
+                    </div>
+                    <div class="controls-row">
+                         <button id="useAzureTTSBtn" class="accent icon-button">
+                            <i class="fas fa-cloud"></i>
+                            <span>播放 Azure TTS (单次)</span>
+                        </button>
+                    </div>
+                    <div style="margin-top:10px; font-size: 0.9rem;">
+                         <input type="checkbox" id="useAzureAsDefault" style="width: auto; margin-right: 5px; vertical-align: middle;">
+                         <label for="useAzureAsDefault" style="display:inline; color: var(--dark-color); font-weight: normal;">默认使用 Azure 播放 (推荐)</label>
+                    </div>
+                </div>
+                
+                <div class="speed-control">
+                    <label for="speedControl">播放速度:</label>
+                    <input type="range" id="speedControl" min="0.5" max="2" step="0.1" value="1">
+                    <span class="speed-value" id="speedValue">1.0x</span>
+                </div>
+                
+                <div class="highlight-control">
+                    <label for="highlightColor">高亮颜色:</label>
+                    <input type="color" id="highlightColor" value="#fff3cd">
+                </div>
+                
+                <div id="voiceStatus" class="voice-status warning">
+                    <i class="fas fa-info-circle"></i>
+                    <span>正在检测语音支持...</span>
+                </div>
+                
+                <div class="controls-row">
+                    <button id="addBtn" class="success icon-button">
+                        <i class="fas fa-plus"></i>
+                        <span>添加</span>
+                    </button>
+                    <button id="batchImportBtn" class="warning icon-button">
+                        <i class="fas fa-file-import"></i>
+                        <span>批量导入</span>
+                    </button>
+                    <button id="loopBtn" class="icon-button">
+                        <i class="fas fa-redo"></i>
+                        <span>循环播放</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="categories-tabs" id="categoriesTabs">
+                </div>
+            
+            <div class="current-playing hidden" id="currentPlaying">
+                <i class="fas fa-volume-up"></i>
+                <span>正在播放: </span>
+                <span id="currentWordText"></span>
+            </div>
+            
+            <div class="words-list-container">
+                <div class="list-header">
+                    <div class="list-title" id="currentCategoryTitle">今日单词</div>
+                    <div class="list-actions">
+                        <button id="selectAllBtn" class="info icon-button">
+                            <i class="fas fa-check-square"></i>
+                            <span>全选</span>
+                        </button>
+                        <button id="moveToCategoryBtn" class="warning icon-button">
+                            <i class="fas fa-folder"></i>
+                            <span>移动到分类</span>
+                        </button>
+                        <button id="deleteSelectedBtn" class="danger icon-button">
+                            <i class="fas fa-trash"></i>
+                            <span>删除选中</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="words-list" id="wordsList">
+                    <div class="empty-state">
+                        <h3>暂无单词</h3>
+                        <p>添加一些法语单词或句子开始学习吧！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>法语学习助手 &copy; 2023 - 让学习法语变得更简单</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-cog"></i> Azure 语音设置</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 15px; font-size: 0.9rem; color: #666;">
+                    要启用高质量的微软神经语音，请输入您的 Azure 资源信息。这些信息仅保存在您的本地浏览器中。
+                </p>
+                <div class="input-group">
+                    <label for="azureRegion">区域 (Region)</label>
+                    <input type="text" id="azureRegion" placeholder="例如：eastus, japaneast">
+                    <small style="color: #6c757d">Azure 控制台概览页中的"位置/Location"</small>
+                </div>
+                <div class="input-group" style="margin-top: 15px;">
+                    <label for="azureKey">密钥 (Subscription Key)</label>
+                    <input type="password" id="azureKey" placeholder="输入您的 Key 1 或 Key 2">
+                </div>
+                
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                
+                <div class="input-group">
+                    <label>语音角色选择</label>
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <div style="flex: 1;">
+                            <label for="azureVoiceFr" style="font-size: 0.8rem;">法语语音</label>
+                            <select id="azureVoiceFr" style="padding: 8px;">
+                                <option value="fr-FR-DeniseNeural">Denise (女)</option>
+                                <option value="fr-FR-HenriNeural">Henri (男)</option>
+                                <option value="fr-FR-VivienneMultilingualNeural">Vivienne (多语言)</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="azureVoiceZh" style="font-size: 0.8rem;">中文语音</label>
+                            <select id="azureVoiceZh" style="padding: 8px;">
+                                <option value="zh-CN-XiaoxiaoNeural">晓晓 (女)</option>
+                                <option value="zh-CN-YunxiNeural">云希 (男)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettingsBtn" class="success icon-button">
+                    <i class="fas fa-save"></i>
+                    <span>保存配置</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="batchImportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">批量导入</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>请输入要导入的法语单词和句子，每行一个词条，格式如下：</p>
+                <p style="color: #6c757d; font-size: 0.9rem; margin: 10px 0;">
+                    abandonner [abɑ̃dɔne]：放弃；抛弃<br>
+                    abattre [abatʁ]：推倒；砍倒<br>
+                    Ne fais pas trop de bruit, ils vont dormir. 不要太大声了，他们要睡觉了
+                </p>
+                <textarea id="batchImportText" placeholder="粘贴您的单词列表..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelImportBtn" class="danger icon-button">
+                    <i class="fas fa-times"></i>
+                    <span>取消</span>
+                </button>
+                <button id="confirmImportBtn" class="success icon-button">
+                    <i class="fas fa-check"></i>
+                    <span>导入</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="editWordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">编辑单词</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <label for="editWordInput">法语单词/句子</label>
+                    <input type="text" id="editWordInput">
+                </div>
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <label for="editPronunciationInput">发音指南</label>
+                    <input type="text" id="editPronunciationInput">
+                </div>
+                <div class="input-group">
+                    <label for="editMeaningInput">中文意思</label>
+                    <input type="text" id="editMeaningInput">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelEditBtn" class="danger icon-button">
+                    <i class="fas fa-times"></i>
+                    <span>取消</span>
+                </button>
+                <button id="confirmEditBtn" class="success icon-button">
+                    <i class="fas fa-check"></i>
+                    <span>保存</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="mobileHelpModal">
+        <div class="modal-content help-modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">手机使用指南</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-step">
+                    <h3><i class="fas fa-cloud"></i> Azure 语音设置</h3>
+                    <p>1. 点击顶部的设置图标 <i class="fas fa-cog"></i></p>
+                    <p>2. 输入 Azure 服务的 <strong>Region</strong> (如 eastus) 和 <strong>Key</strong></p>
+                    <p>3. 勾选"默认使用 Azure 播放"以获得最佳体验</p>
+                </div>
+                <div class="help-step">
+                    <h3><i class="fas fa-plus-circle"></i> 添加单词</h3>
+                    <p>1. 在"法语单词/句子"输入框中输入法语内容</p>
+                    <p>2. 在"中文意思"输入框中输入对应的中文解释</p>
+                    <p>3. 点击"添加"按钮保存</p>
+                </div>
+                <div class="help-step">
+                    <h3><i class="fas fa-redo"></i> 循环播放</h3>
+                    <p>1. 点击"循环播放"按钮开始循环</p>
+                    <p>2. 系统会按顺序播放所有单词，每句播放完后自动切换</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="closeHelpBtn" class="success icon-button">
+                    <i class="fas fa-check"></i>
+                    <span>我知道了</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="moveToCategoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">移动到分类</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="newCategoryInput">新分类名称</label>
+                    <input type="text" id="newCategoryInput" placeholder="例如：2023-10-15">
+                </div>
+                <div class="input-group">
+                    <label for="existingCategorySelect">或选择现有分类</label>
+                    <select id="existingCategorySelect">
+                        <option value="">选择分类</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelMoveBtn" class="danger icon-button">
+                    <i class="fas fa-times"></i>
+                    <span>取消</span>
+                </button>
+                <button id="confirmMoveBtn" class="success icon-button">
+                    <i class="fas fa-check"></i>
+                    <span>移动</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const wordInput = document.getElementById('wordInput');
+            const meaningInput = document.getElementById('meaningInput');
+            const pronunciationInput = document.getElementById('pronunciationInput');
+            const speedControl = document.getElementById('speedControl');
+            const speedValue = document.getElementById('speedValue');
+            const highlightColor = document.getElementById('highlightColor');
+            const addBtn = document.getElementById('addBtn');
+            const batchImportBtn = document.getElementById('batchImportBtn');
+            const loopBtn = document.getElementById('loopBtn');
+            const wordsList = document.getElementById('wordsList');
+            
+            // Modals
+            const batchImportModal = document.getElementById('batchImportModal');
+            const batchImportText = document.getElementById('batchImportText');
+            const closeModal = document.querySelectorAll('.close-modal');
+            const cancelImportBtn = document.getElementById('cancelImportBtn');
+            const confirmImportBtn = document.getElementById('confirmImportBtn');
+            const editWordModal = document.getElementById('editWordModal');
+            const editWordInput = document.getElementById('editWordInput');
+            const editMeaningInput = document.getElementById('editMeaningInput');
+            const editPronunciationInput = document.getElementById('editPronunciationInput');
+            const cancelEditBtn = document.getElementById('cancelEditBtn');
+            const confirmEditBtn = document.getElementById('confirmEditBtn');
+            const mobileHelpBtn = document.getElementById('mobileHelpBtn');
+            const mobileHelpModal = document.getElementById('mobileHelpModal');
+            const closeHelpBtn = document.getElementById('closeHelpBtn');
+            const moveToCategoryModal = document.getElementById('moveToCategoryModal');
+            const newCategoryInput = document.getElementById('newCategoryInput');
+            const existingCategorySelect = document.getElementById('existingCategorySelect');
+            const cancelMoveBtn = document.getElementById('cancelMoveBtn');
+            const confirmMoveBtn = document.getElementById('confirmMoveBtn');
+            
+            // Azure Settings Elements
+            const settingsBtn = document.getElementById('settingsBtn');
+            const settingsModal = document.getElementById('settingsModal');
+            const azureRegionInput = document.getElementById('azureRegion');
+            const azureKeyInput = document.getElementById('azureKey');
+            const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+            const useAzureAsDefaultCheckbox = document.getElementById('useAzureAsDefault');
+            const azureVoiceFrSelect = document.getElementById('azureVoiceFr');
+            const azureVoiceZhSelect = document.getElementById('azureVoiceZh');
+
+            // Playback Elements
+            const currentPlaying = document.getElementById('currentPlaying');
+            const currentWordText = document.getElementById('currentWordText');
+            const selectAllBtn = document.getElementById('selectAllBtn');
+            const deleteSelectedBtn = document.getElementById('deleteSelectedBtn');
+            const moveToCategoryBtn = document.getElementById('moveToCategoryBtn');
+            const categoriesTabs = document.getElementById('categoriesTabs');
+            const currentCategoryTitle = document.getElementById('currentCategoryTitle');
+            const voiceStatus = document.getElementById('voiceStatus');
+            const testVoiceBtn = document.getElementById('testVoiceBtn');
+            const useGoogleTranslateBtn = document.getElementById('useGoogleTranslateBtn');
+            const useAzureTTSBtn = document.getElementById('useAzureTTSBtn');
+            
+            // 初始化变量
+            let categories = JSON.parse(localStorage.getItem('frenchCategories')) || {
+                "今日单词": []
+            };
+            
+            // Azure Config from LocalStorage
+            let azureConfig = JSON.parse(localStorage.getItem('azureConfig')) || {
+                region: '',
+                key: '',
+                voiceFr: 'fr-FR-DeniseNeural',
+                voiceZh: 'zh-CN-XiaoxiaoNeural',
+                useAsDefault: false
+            };
+
+            let currentCategory = "今日单词";
+            let voices = [];
+            let isLooping = false;
+            let speechRate = 1;
+            let currentEditingId = null;
+            let currentPlayingId = null;
+            let isSelectAll = false;
+            let speechSupported = false;
+            
+            // === 清洗函数 1: 针对法语文本 ===
+            // 仅移除 [] 及其内容
+            function cleanFrenchText(text) {
+                if (!text) return "";
+                // 移除 [] 内容 (例如音标)
+                let cleaned = text.replace(/\[.*?\]/g, '');
+                return cleaned.trim();
+            }
+
+            // === 清洗函数 2: 针对中文意思 (强力过滤) ===
+            // 移除所有英文字母、括号()（）[]、点号等，只保留中文和基本中文标点
+            function cleanChineseText(text) {
+                if (!text) return "";
+                let cleaned = text;
+                
+                // 1. 移除各类括号及其内部的内容：[] () （）
+                // 这样像 "(古语)" 这种也会被删掉，符合"其他一概不读"的要求
+                cleaned = cleaned.replace(/\[.*?\]/g, ''); // 英文方括号
+                cleaned = cleaned.replace(/\(.*?\)/g, ''); // 英文圆括号
+                cleaned = cleaned.replace(/（.*?）/g, ''); // 中文圆括号
+                
+                // 2. 移除所有英文字母 (a-z, A-Z)
+                // 这样可以彻底清除 vt, vi, n, adj 等
+                cleaned = cleaned.replace(/[a-zA-Z]/g, '');
+
+                // 3. 移除点号 (通常是词性简写后的点，如 n.)
+                cleaned = cleaned.replace(/\./g, '');
+
+                return cleaned.trim();
+            }
+
+            // Load Azure settings into UI
+            function loadAzureSettings() {
+                azureRegionInput.value = azureConfig.region || '';
+                azureKeyInput.value = azureConfig.key || '';
+                azureVoiceFrSelect.value = azureConfig.voiceFr || 'fr-FR-DeniseNeural';
+                azureVoiceZhSelect.value = azureConfig.voiceZh || 'zh-CN-XiaoxiaoNeural';
+                useAzureAsDefaultCheckbox.checked = azureConfig.useAsDefault || false;
+                
+                updateVoiceStatusUI();
+            }
+
+            function updateVoiceStatusUI() {
+                if (azureConfig.key && azureConfig.region) {
+                    if (useAzureAsDefaultCheckbox.checked) {
+                        voiceStatus.innerHTML = '<i class="fas fa-cloud"></i><span>已启用 Azure 神经网络语音</span>';
+                        voiceStatus.className = 'voice-status azure';
+                    } else {
+                        checkVoiceSupport();
+                    }
+                } else {
+                    checkVoiceSupport();
+                }
+            }
+
+            // Save Azure Settings
+            function saveAzureSettings() {
+                const region = azureRegionInput.value.trim();
+                const key = azureKeyInput.value.trim();
+                
+                azureConfig = {
+                    region: region,
+                    key: key,
+                    voiceFr: azureVoiceFrSelect.value,
+                    voiceZh: azureVoiceZhSelect.value,
+                    useAsDefault: useAzureAsDefaultCheckbox.checked
+                };
+                
+                localStorage.setItem('azureConfig', JSON.stringify(azureConfig));
+                settingsModal.style.display = 'none';
+                updateVoiceStatusUI();
+                
+                if (region && key) {
+                    alert('配置已保存！Azure 语音已就绪。');
+                } else {
+                    alert('配置已保存，但由于缺少密钥或区域，Azure 语音无法使用。');
+                }
+            }
+
+            // --- Azure API Implementation ---
+            async function playWithAzure(text, lang) {
+                if (!azureConfig.key || !azureConfig.region) {
+                    alert('请先点击右上角设置图标配置 Azure API 密钥和区域。');
+                    settingsModal.style.display = 'flex';
+                    return Promise.reject('No Config');
+                }
+
+                // 文本为空则直接跳过
+                if (!text || text.trim() === "") return Promise.resolve();
+
+                const voiceName = lang.startsWith('fr') ? azureConfig.voiceFr : azureConfig.voiceZh;
+                const endpoint = `https://${azureConfig.region}.tts.speech.microsoft.com/cognitiveservices/v1`;
+                
+                const ssml = `
+                    <speak version='1.0' xml:lang='${lang}'>
+                        <voice xml:lang='${lang}' xml:gender='Female' name='${voiceName}'>
+                            <prosody rate='${speechRate}'>${text}</prosody>
+                        </voice>
+                    </speak>`;
+
+                try {
+                    currentPlaying.innerHTML = `<i class="fas fa-spinner fa-spin"></i> 连接 Azure 中...`;
+                    currentPlaying.classList.remove('hidden');
+
+                    const response = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Ocp-Apim-Subscription-Key': azureConfig.key,
+                            'Content-Type': 'application/ssml+xml',
+                            'X-Microsoft-OutputFormat': 'audio-16khz-128kbitrate-mono-mp3',
+                            'User-Agent': 'FrenchLearningApp'
+                        },
+                        body: ssml
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Azure API Error: ${response.status} ${response.statusText}`);
+                    }
+
+                    const blob = await response.blob();
+                    const audioUrl = URL.createObjectURL(blob);
+                    const audio = new Audio(audioUrl);
+                    
+                    currentPlaying.innerHTML = `<i class="fas fa-volume-up"></i> 正在播放: ${text.substring(0, 15)}...`;
+
+                    return new Promise((resolve, reject) => {
+                        audio.onended = () => {
+                            URL.revokeObjectURL(audioUrl);
+                            resolve(); 
+                        };
+                        audio.onerror = (e) => {
+                            URL.revokeObjectURL(audioUrl);
+                            reject(e);
+                        };
+                        audio.play().catch(e => reject(e));
+                    });
+
+                } catch (error) {
+                    console.error("Azure TTS Error:", error);
+                    currentPlaying.classList.add('hidden');
+                    return Promise.reject(error);
+                }
+            }
+
+            // 初始化本地语音合成
+            function initSpeech() {
+                if (!('speechSynthesis' in window)) {
+                    speechSupported = false;
+                    return;
+                }
+                
+                speechSupported = true;
+                if (speechSynthesis.onvoiceschanged !== undefined) {
+                    speechSynthesis.onvoiceschanged = function() {
+                        voices = speechSynthesis.getVoices();
+                        if(!azureConfig.useAsDefault) checkVoiceSupport();
+                    };
+                }
+                voices = speechSynthesis.getVoices();
+                if (voices.length > 0 && !azureConfig.useAsDefault) {
+                    checkVoiceSupport();
+                }
+            }
+            
+            function checkVoiceSupport() {
+                if (azureConfig.useAsDefault && azureConfig.key) return;
+
+                const frenchVoices = voices.filter(voice => voice.lang.startsWith('fr'));
+                const chineseVoices = voices.filter(voice => voice.lang.startsWith('zh'));
+                
+                if (frenchVoices.length === 0 && chineseVoices.length === 0) {
+                    voiceStatus.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>未找到本地语音，建议配置 Azure TTS</span>';
+                    voiceStatus.className = 'voice-status warning';
+                } else {
+                    voiceStatus.innerHTML = '<i class="fas fa-check-circle"></i><span>本地语音功能已就绪</span>';
+                    voiceStatus.className = 'voice-status success';
+                }
+            }
+            
+            function testVoice() {
+                if (!speechSupported) {
+                    alert('您的浏览器不支持语音合成功能。');
+                    return;
+                }
+                const utterance = new SpeechSynthesisUtterance("C'est un test de voix.");
+                utterance.lang = 'fr-FR';
+                speechSynthesis.speak(utterance);
+            }
+            
+            function useGoogleTranslate(text, lang) {
+                // 清洗后再发送给谷歌翻译
+                const cleaned = lang === 'fr' ? cleanFrenchText(text) : cleanChineseText(text);
+                const googleTranslateUrl = `https://translate.google.com/?sl=auto&tl=${lang}&text=${encodeURIComponent(cleaned)}&op=translate`;
+                window.open(googleTranslateUrl, '_blank');
+            }
+            
+            function addWord() {
+                const word = wordInput.value.trim();
+                const meaning = meaningInput.value.trim();
+                const pronunciation = pronunciationInput.value.trim();
+                
+                if (!word) {
+                    alert('请输入法语单词或句子！');
+                    return;
+                }
+                
+                const newWord = {
+                    id: Date.now(),
+                    text: word,
+                    meaning: meaning || '未提供释义',
+                    pronunciation: pronunciation || '',
+                    category: currentCategory
+                };
+                
+                if (!categories[currentCategory]) {
+                    categories[currentCategory] = [];
+                }
+                
+                categories[currentCategory].push(newWord);
+                saveCategories();
+                renderCategoriesTabs();
+                renderWords();
+                
+                wordInput.value = '';
+                meaningInput.value = '';
+                pronunciationInput.value = '';
+                wordInput.focus();
+            }
+            
+            function batchImport() {
+                const text = batchImportText.value.trim();
+                if (!text) {
+                    alert('请输入要导入的内容！');
+                    return;
+                }
+                
+                const lines = text.split('\n');
+                let importedCount = 0;
+                
+                lines.forEach(line => {
+                    line = line.trim();
+                    if (!line) return;
+                    
+                    let frenchText = '';
+                    let meaning = '';
+                    let pronunciation = '';
+                    
+                    if (line.includes('：')) {
+                        const parts = line.split('：');
+                        const frenchPart = parts[0].trim();
+                        const pronunciationMatch = frenchPart.match(/\[(.*?)\]/);
+                        if (pronunciationMatch) {
+                            pronunciation = pronunciationMatch[1];
+                            frenchText = frenchPart.replace(/\[.*?\]/, '').trim();
+                        } else {
+                            frenchText = frenchPart;
+                        }
+                        meaning = parts.slice(1).join('：').trim();
+                    } else if (line.includes(' ')) {
+                        const lastSpaceIndex = line.lastIndexOf(' ');
+                        if (lastSpaceIndex > 0) {
+                            frenchText = line.substring(0, lastSpaceIndex).trim();
+                            meaning = line.substring(lastSpaceIndex + 1).trim();
+                        } else {
+                            frenchText = line;
+                        }
+                    } else {
+                        frenchText = line;
+                    }
+                    
+                    if (frenchText) {
+                        categories[currentCategory].push({
+                            id: Date.now() + importedCount,
+                            text: frenchText,
+                            meaning: meaning || '未提供释义',
+                            pronunciation: pronunciation,
+                            category: currentCategory
+                        });
+                        importedCount++;
+                    }
+                });
+                
+                if (importedCount > 0) {
+                    saveCategories();
+                    renderCategoriesTabs();
+                    renderWords();
+                    alert(`成功导入 ${importedCount} 个词条！`);
+                    batchImportModal.style.display = 'none';
+                } else {
+                    alert('未能识别任何有效词条，请检查格式！');
+                }
+            }
+            
+            function saveCategories() {
+                localStorage.setItem('frenchCategories', JSON.stringify(categories));
+            }
+            
+            function renderCategoriesTabs() {
+                categoriesTabs.innerHTML = '';
+                Object.keys(categories).forEach(category => {
+                    const tab = document.createElement('div');
+                    tab.className = `category-tab ${category === currentCategory ? 'active' : ''}`;
+                    tab.setAttribute('data-category', category);
+                    tab.innerHTML = `${category} <span class="count">${categories[category].length}</span>`;
+                    categoriesTabs.appendChild(tab);
+                });
+                
+                document.querySelectorAll('.category-tab').forEach(tab => {
+                    tab.addEventListener('click', function() {
+                        switchCategory(this.getAttribute('data-category'));
+                    });
+                });
+            }
+            
+            function switchCategory(category) {
+                currentCategory = category;
+                currentCategoryTitle.textContent = category;
+                renderCategoriesTabs();
+                renderWords();
+            }
+            
+            function renderWords() {
+                const words = categories[currentCategory] || [];
+                
+                if (words.length === 0) {
+                    wordsList.innerHTML = `<div class="empty-state"><h3>暂无单词</h3><p>添加一些法语单词或句子开始学习吧！</p></div>`;
+                    return;
+                }
+                
+                wordsList.innerHTML = '';
+                
+                words.forEach((word, index) => {
+                    const wordElement = document.createElement('div');
+                    wordElement.className = `word-item ${word.id === currentPlayingId ? 'highlight' : ''}`;
+                    wordElement.setAttribute('data-id', word.id);
+                    wordElement.innerHTML = `
+                        <div class="word-content">
+                            <div class="word-checkbox"><input type="checkbox" class="word-select" data-id="${word.id}"></div>
+                            <div class="word-number">${index + 1}.</div>
+                            <div>
+                                <div class="word-text">${word.text}</div>
+                                ${word.pronunciation ? `<div class="pronunciation-guide">${word.pronunciation}</div>` : ''}
+                                <div class="word-meaning">${word.meaning}</div>
+                                ${word.category !== currentCategory ? `<div class="word-category">来自: ${word.category}</div>` : ''}
+                            </div>
+                        </div>
+                        <div class="word-actions">
+                            <button class="play-btn icon-button" data-id="${word.id}"><i class="fas fa-play"></i><span>播放</span></button>
+                            <button class="info edit-btn icon-button" data-id="${word.id}"><i class="fas fa-edit"></i><span>编辑</span></button>
+                            <button class="danger delete-btn icon-button" data-id="${word.id}"><i class="fas fa-trash"></i><span>删除</span></button>
+                        </div>
+                    `;
+                    wordsList.appendChild(wordElement);
+                });
+                
+                document.querySelectorAll('.play-btn').forEach(btn => 
+                    btn.addEventListener('click', function() { playWord(parseInt(this.getAttribute('data-id'))); })
+                );
+                document.querySelectorAll('.edit-btn').forEach(btn => 
+                    btn.addEventListener('click', function() { showEditModal(parseInt(this.getAttribute('data-id'))); })
+                );
+                document.querySelectorAll('.delete-btn').forEach(btn => 
+                    btn.addEventListener('click', function() { deleteWord(parseInt(this.getAttribute('data-id'))); })
+                );
+                document.querySelectorAll('.word-select').forEach(checkbox => 
+                    checkbox.addEventListener('change', updateSelectedState)
+                );
+                
+                if (isSelectAll) {
+                    document.querySelectorAll('.word-select').forEach(cb => cb.checked = true);
+                    updateSelectedState();
+                }
+            }
+            
+            function highlightCurrentWord(id) {
+                currentPlayingId = id;
+                const word = findWordById(id);
+                if (word) {
+                    currentWordText.textContent = word.text;
+                    currentPlaying.classList.remove('hidden');
+                    document.querySelectorAll('.word-item').forEach(item => item.classList.remove('highlight'));
+                    
+                    const currentWordElement = document.querySelector(`.word-item[data-id="${id}"]`);
+                    if (currentWordElement) {
+                        currentWordElement.classList.add('highlight');
+                        currentWordElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }
+            
+            function removeHighlight() {
+                currentPlayingId = null;
+                currentPlaying.classList.add('hidden');
+                document.querySelectorAll('.word-item').forEach(item => item.classList.remove('highlight'));
+            }
+            
+            // --- Unified Play Function (支持 async await) ---
+            async function playWord(id) {
+                const word = findWordById(id);
+                if (!word) return;
+                
+                speechSynthesis.cancel();
+                highlightCurrentWord(id);
+                
+                const useAzure = azureConfig.useAsDefault && azureConfig.key && azureConfig.region;
+
+                // 准备清洗后的文本
+                const cleanFrench = cleanFrenchText(word.text);
+                const cleanChinese = cleanChineseText(word.meaning);
+                
+                if (useAzure) {
+                    try {
+                        // Azure 播放模式
+                        await playWithAzure(cleanFrench, 'fr-FR');
+                        await new Promise(r => setTimeout(r, 500)); 
+                        await playWithAzure(cleanChinese, 'zh-CN');
+                        
+                        setTimeout(removeHighlight, 500); 
+                        return Promise.resolve();
+                    } catch (e) {
+                        console.log("Azure error, fallback to native");
+                        playWordNative(word);
+                        return Promise.resolve(); 
+                    }
+                } else {
+                    // 本地播放模式
+                    playWordNative(word);
+                    return Promise.resolve();
+                }
+            }
+
+            function playWordNative(word) {
+                if (!speechSupported) return;
+
+                // 使用不同的清洗逻辑
+                const cleanFrench = cleanFrenchText(word.text);
+                const cleanChinese = cleanChineseText(word.meaning);
+
+                const frenchUtterance = new SpeechSynthesisUtterance(cleanFrench);
+                const frenchVoices = voices.filter(voice => voice.lang.startsWith('fr'));
+                if (frenchVoices.length > 0) {
+                    frenchUtterance.voice = frenchVoices[0];
+                    frenchUtterance.lang = 'fr-FR';
+                }
+                frenchUtterance.rate = speechRate;
+                
+                const chineseUtterance = new SpeechSynthesisUtterance(cleanChinese);
+                const chineseVoices = voices.filter(voice => voice.lang.startsWith('zh'));
+                if (chineseVoices.length > 0) {
+                    chineseUtterance.voice = chineseVoices[0];
+                    chineseUtterance.lang = 'zh-CN';
+                }
+                chineseUtterance.rate = speechRate;
+                
+                chineseUtterance.onend = function() {
+                    setTimeout(removeHighlight, 1000);
+                };
+                
+                speechSynthesis.speak(frenchUtterance);
+                
+                frenchUtterance.onend = function() {
+                    setTimeout(() => {
+                        speechSynthesis.speak(chineseUtterance);
+                    }, 500);
+                };
+            }
+            
+            // 循环逻辑 (保持上一版的修复)
+            function toggleLoop() {
+                const words = categories[currentCategory] || [];
+                if (words.length === 0) {
+                    alert('请先添加一些单词！');
+                    return;
+                }
+                
+                isLooping = !isLooping;
+                
+                if (isLooping) {
+                    loopBtn.innerHTML = '<i class="fas fa-stop"></i><span>停止循环</span>';
+                    loopBtn.classList.add('accent');
+                    
+                    let currentIndex = 0;
+                    
+                    async function playNext() {
+                        if (!isLooping) return;
+                        
+                        const word = words[currentIndex];
+                        
+                        await playWord(word.id);
+                        
+                        if (isLooping) {
+                            currentIndex = (currentIndex + 1) % words.length;
+                            setTimeout(() => {
+                                playNext();
+                            }, 1000);
+                        }
+                    }
+                    
+                    playNext();
+                } else {
+                    loopBtn.innerHTML = '<i class="fas fa-redo"></i><span>循环播放</span>';
+                    loopBtn.classList.remove('accent');
+                    speechSynthesis.cancel();
+                    removeHighlight();
+                }
+            }
+
+            function findWordById(id) {
+                for (const category in categories) {
+                    const word = categories[category].find(w => w.id === id);
+                    if (word) return word;
+                }
+                return null;
+            }
+            
+            function showEditModal(id) {
+                const word = findWordById(id);
+                if (!word) return;
+                currentEditingId = id;
+                editWordInput.value = word.text;
+                editMeaningInput.value = word.meaning;
+                editPronunciationInput.value = word.pronunciation || '';
+                editWordModal.style.display = 'flex';
+            }
+            
+            function saveEdit() {
+                if (currentEditingId === null) return;
+                const word = findWordById(currentEditingId);
+                if (!word) return;
+                
+                const newText = editWordInput.value.trim();
+                if (!newText) { alert('不能为空！'); return; }
+                
+                word.text = newText;
+                word.meaning = editMeaningInput.value.trim() || '未提供释义';
+                word.pronunciation = editPronunciationInput.value.trim();
+                
+                saveCategories();
+                renderWords();
+                editWordModal.style.display = 'none';
+                currentEditingId = null;
+            }
+            
+            function deleteWord(id) {
+                if (confirm('确定要删除这个单词吗？')) {
+                    for (const category in categories) {
+                        categories[category] = categories[category].filter(word => word.id !== id);
+                    }
+                    saveCategories();
+                    renderCategoriesTabs();
+                    renderWords();
+                    if (id === currentPlayingId) removeHighlight();
+                }
+            }
+            
+            function toggleSelectAll() {
+                isSelectAll = !isSelectAll;
+                document.querySelectorAll('.word-select').forEach(cb => cb.checked = isSelectAll);
+                updateSelectedState();
+                selectAllBtn.innerHTML = isSelectAll ? '<i class="fas fa-times"></i><span>取消全选</span>' : '<i class="fas fa-check-square"></i><span>全选</span>';
+            }
+            
+            function updateSelectedState() {
+                const selected = document.querySelectorAll('.word-select:checked');
+                document.querySelectorAll('.word-item').forEach(item => {
+                    item.classList.toggle('selected', item.querySelector('.word-select').checked);
+                });
+            }
+            
+            function deleteSelectedWords() {
+                const selected = document.querySelectorAll('.word-select:checked');
+                if (selected.length === 0) return;
+                if (confirm(`确定要删除选中的 ${selected.length} 个单词吗？`)) {
+                    selected.forEach(cb => {
+                        const id = parseInt(cb.getAttribute('data-id'));
+                        for (const cat in categories) categories[cat] = categories[cat].filter(w => w.id !== id);
+                    });
+                    saveCategories();
+                    renderWords();
+                    renderCategoriesTabs();
+                    isSelectAll = false;
+                    selectAllBtn.innerHTML = '<i class="fas fa-check-square"></i><span>全选</span>';
+                }
+            }
+
+            function showMoveToCategoryModal() {
+                const selected = document.querySelectorAll('.word-select:checked');
+                if (selected.length === 0) { alert('请先选择单词！'); return; }
+                
+                existingCategorySelect.innerHTML = '<option value="">选择分类</option>';
+                Object.keys(categories).forEach(cat => {
+                    if (cat !== currentCategory) {
+                        const opt = document.createElement('option');
+                        opt.value = cat;
+                        opt.textContent = cat;
+                        existingCategorySelect.appendChild(opt);
+                    }
+                });
+                newCategoryInput.value = '';
+                moveToCategoryModal.style.display = 'flex';
+            }
+
+            function moveSelectedWordsToCategory() {
+                const target = newCategoryInput.value.trim() || existingCategorySelect.value;
+                if (!target) return;
+                
+                if (!categories[target]) categories[target] = [];
+                
+                document.querySelectorAll('.word-select:checked').forEach(cb => {
+                    const id = parseInt(cb.getAttribute('data-id'));
+                    for (const cat in categories) {
+                        const idx = categories[cat].findIndex(w => w.id === id);
+                        if (idx !== -1) {
+                            categories[target].push(categories[cat][idx]);
+                            categories[cat].splice(idx, 1);
+                            break;
+                        }
+                    }
+                });
+                saveCategories();
+                renderCategoriesTabs();
+                renderWords();
+                moveToCategoryModal.style.display = 'none';
+            }
+
+            // Event Binding
+            addBtn.addEventListener('click', addWord);
+            wordInput.addEventListener('keypress', e => { if (e.key === 'Enter') addWord(); });
+            meaningInput.addEventListener('keypress', e => { if (e.key === 'Enter') addWord(); });
+            
+            batchImportBtn.addEventListener('click', () => batchImportModal.style.display = 'flex');
+            cancelImportBtn.addEventListener('click', () => batchImportModal.style.display = 'none');
+            confirmImportBtn.addEventListener('click', batchImport);
+            
+            loopBtn.addEventListener('click', toggleLoop);
+            
+            selectAllBtn.addEventListener('click', toggleSelectAll);
+            deleteSelectedBtn.addEventListener('click', deleteSelectedWords);
+            moveToCategoryBtn.addEventListener('click', showMoveToCategoryModal);
+            cancelMoveBtn.addEventListener('click', () => moveToCategoryModal.style.display = 'none');
+            confirmMoveBtn.addEventListener('click', moveSelectedWordsToCategory);
+            
+            settingsBtn.addEventListener('click', () => settingsModal.style.display = 'flex');
+            saveSettingsBtn.addEventListener('click', saveAzureSettings);
+            useAzureAsDefaultCheckbox.addEventListener('change', () => {
+                azureConfig.useAsDefault = useAzureAsDefaultCheckbox.checked;
+                saveAzureSettings(); 
+            });
+            
+            mobileHelpBtn.addEventListener('click', () => mobileHelpModal.style.display = 'flex');
+            closeHelpBtn.addEventListener('click', () => mobileHelpModal.style.display = 'none');
+            
+            testVoiceBtn.addEventListener('click', testVoice);
+            useGoogleTranslateBtn.addEventListener('click', () => useGoogleTranslate('Bonjour', 'fr'));
+            
+            useAzureTTSBtn.addEventListener('click', async function() {
+                if (wordInput.value) {
+                    playWithAzure(wordInput.value, 'fr-FR');
+                } else {
+                    playWithAzure('Bonjour, ceci est un test.', 'fr-FR');
+                }
+            });
+
+            cancelEditBtn.addEventListener('click', () => editWordModal.style.display = 'none');
+            confirmEditBtn.addEventListener('click', saveEdit);
+
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
+            });
+            
+            closeModal.forEach(btn => btn.addEventListener('click', function() {
+                this.closest('.modal').style.display = 'none';
+            }));
+
+            speedControl.addEventListener('input', () => {
+                speechRate = parseFloat(speedControl.value);
+                speedValue.textContent = `${speechRate.toFixed(1)}x`;
+            });
+            
+            highlightColor.addEventListener('input', () => {
+                document.documentElement.style.setProperty('--highlight-color', highlightColor.value);
+            });
+
+            loadAzureSettings();
+            initSpeech();
+            renderCategoriesTabs();
+            renderWords();
+        });
+    </script>
+</body>
+</html>
